@@ -6,20 +6,23 @@ function Contact() {
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('idle')
+function handleSubmit(event) {
+  event.preventDefault()
 
-  function handleSubmit(event) {
-    event.preventDefault()
+  setStatus('submitting')
 
-    setStatus('submitting')
-
-    // Simulate sending a message
-    setTimeout(() => {
+  setTimeout(() => {
+    if (email.includes('error')) {
+      setStatus('error')
+    } else {
       setStatus('success')
       setName('')
       setEmail('')
       setMessage('')
-    }, 1500)
-  }
+    }
+  }, 1500)
+}
+ 
 
   return (
     <section id="contact" className="bg-white px-6 py-20">
