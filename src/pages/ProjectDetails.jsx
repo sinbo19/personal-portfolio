@@ -1,41 +1,33 @@
+
 import { useParams, Link } from 'react-router-dom'
+import projects from '../data/projects'
 
 function ProjectDetails() {
   const { projectId } = useParams()
-
-  const projects = [
-    {
-      id: 1,
-      title: 'ShopEase',
-      description: 'An online marketplace built with React and Tailwind CSS.',
-      technologies: 'React, Tailwind CSS',
-    },
-    {
-      id: 2,
-      title: 'User Directory',
-      description: 'A website that displays user information using React components.',
-      technologies: 'React, JavaScript',
-    },
-    {
-      id: 3,
-      title: 'Personal Portfolio',
-      description: 'A personal website to present my skills and projects.',
-      technologies: 'React, Tailwind CSS',
-    },
-  ]
 
   const project = projects.find(
     (item) => item.id === Number(projectId)
   )
 
   if (!project) {
-    return <h1 className="text-center text-3xl mt-20">Project Not Found</h1>
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center">
+        <h1 className="text-3xl font-bold text-slate-900 mb-4">
+          Project Not Found
+        </h1>
+
+        <Link to="/" className="text-brand font-semibold">
+          ← Back to Home
+        </Link>
+      </div>
+    )
   }
 
   return (
     <div className="min-h-screen bg-slate-50 px-6 py-20">
       <div className="max-w-4xl mx-auto">
-        <Link to="/" className="text-blue-600 font-semibold">
+
+        <Link to="/" className="text-brand hover:text-brand-dark font-semibold">
           ← Back to Home
         </Link>
 
@@ -47,12 +39,14 @@ function ProjectDetails() {
           {project.description}
         </p>
 
-        <p className="text-blue-600 font-semibold">
+        <p className="text-brand font-semibold">
           Technologies: {project.technologies}
         </p>
+
       </div>
     </div>
   )
 }
 
 export default ProjectDetails
+

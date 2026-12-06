@@ -1,30 +1,12 @@
+
 import { Link } from 'react-router-dom'
+import projects from '../data/projects'
 
 function Projects() {
-  const projects = [
-    {
-      id: 1,
-      title: 'ShopEase',
-      description: 'An online marketplace built with React and Tailwind CSS.',
-      technologies: 'React, Tailwind CSS',
-    },
-    {
-      id: 2,
-      title: 'User Directory',
-      description: 'A website that displays user information using React components.',
-      technologies: 'React, JavaScript',
-    },
-    {
-      id: 3,
-      title: 'Personal Portfolio',
-      description: 'A personal website to present my skills, projects, and contact information.',
-      technologies: 'React, Tailwind CSS',
-    },
-  ]
-
   return (
     <section id="projects" className="bg-slate-50 px-6 py-20">
       <div className="max-w-6xl mx-auto">
+
         <h2 className="text-3xl font-bold text-slate-900 mb-4 text-center">
           My Projects
         </h2>
@@ -52,12 +34,13 @@ function Projects() {
                 {project.technologies}
               </p>
 
-              <p className="text-blue-600 font-semibold mt-5">
+              <p className="text-brand font-semibold text-sm mt-4">
                 View Details →
               </p>
             </Link>
           ))}
         </div>
+
       </div>
     </section>
   )
